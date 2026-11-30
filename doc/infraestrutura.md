@@ -2,7 +2,7 @@
 
 **Projeto:** Conexão & Tradição
 **Componente curricular:** Prática Extensionista IV — UNOESC
-**Autores:** Ana Paula Hilgert Boff, Fábio Czechwoski Costa, Guilherme Gonsalves dos Santos, Jonas Cervelin Minati
+**Autores:** Ana Paula Hilgert Boff, Fábio Cristiano Costa, Guilherme Gonsalves dos Santos, Jonas Cervelin Minati
 
 Este documento descreve a infraestrutura em que a solução está publicada: quais serviços
 foram contratados, como cada um está configurado, como o código chega até eles e por que
