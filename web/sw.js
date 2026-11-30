@@ -8,9 +8,11 @@
  *
  * Ao publicar uma nova versão dos arquivos, basta mudar VERSION: o activate
  * apaga os caches antigos e todos os aparelhos passam a baixar os arquivos novos.
+ * Os arquivos do install são buscados com cache "reload" para nunca pegarem
+ * uma cópia velha do cache HTTP do navegador.
  */
 
-const VERSION = "ct-v2";
+const VERSION = "ct-v3";
 const SHELL_CACHE = VERSION + "-shell";
 const DATA_CACHE = VERSION + "-dados";
 
@@ -31,7 +33,7 @@ const SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => cache.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -69,7 +71,7 @@ self.addEventListener("fetch", (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(DATA_CACHE).then((c) => c.put(req, copy));
+          caches.open(DATA_CACHE).then((c) => c.put(req, copy)).catch(() => {});
           return res;
         })
         .catch(() => caches.match(req))
@@ -83,7 +85,7 @@ self.addEventListener("fetch", (event) => {
       hit || fetch(req).then((res) => {
         if (res.ok && url.origin === self.location.origin) {
           const copy = res.clone();
-          caches.open(SHELL_CACHE).then((c) => c.put(req, copy));
+          caches.open(SHELL_CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
       })
