@@ -5,9 +5,12 @@
  *  - Arquivos do app (HTML, CSS, JS, ícones): cache-first, para abrir instantâneo e funcionar offline.
  *  - Chamadas à API: network-first com cópia no cache; sem internet, devolve a última resposta salva.
  *  - Navegação: cai no index.html quando offline (aplicação de página única).
+ *
+ * Ao publicar uma nova versão dos arquivos, basta mudar VERSION: o activate
+ * apaga os caches antigos e todos os aparelhos passam a baixar os arquivos novos.
  */
 
-const VERSION = "ct-v1";
+const VERSION = "ct-v2";
 const SHELL_CACHE = VERSION + "-shell";
 const DATA_CACHE = VERSION + "-dados";
 
