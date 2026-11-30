@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Conexão &amp; Tradição — encontre carneamentos comunitários perto de você e compre carne direto do produtor rural.">
+<meta name="theme-color" content="#4A2E22">
+<title>Conexão &amp; Tradição</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Conexão &amp; Tradição">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="splash" class="splash"><div class="spinner"></div></div>
+
+<!-- ============================ LOGIN ============================ -->
+<section id="view-auth" class="auth hidden">
+  <div class="auth-card">
+    <img src="icons/icon-192.png" alt="" class="auth-logo" width="96" height="96">
+    <h1>Conexão &amp; Tradição</h1>
+    <p class="auth-sub">Carneamento comunitário direto do produtor rural</p>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-login" class="tab is-active" role="tab" aria-selected="true">Entrar</button>
+      <button id="tab-register" class="tab" role="tab" aria-selected="false">Criar conta</button>
+    </div>
+
+    <form id="form-auth" novalidate>
+      <label id="label-name" class="field hidden">
+        <span>Nome</span>
+        <input id="input-name" type="text" autocomplete="name" placeholder="Seu nome">
+      </label>
+      <label class="field">
+        <span>E-mail</span>
+        <input id="input-email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+      </label>
+      <label class="field">
+        <span>Senha</span>
+        <input id="input-password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" required>
+      </label>
+      <label id="label-role" class="field hidden">
+        <span>Você é</span>
+        <select id="input-role">
+          <option value="COMPRADOR">Comprador</option>
+          <option value="PRODUTOR">Produtor rural</option>
+        </select>
+      </label>
+      <button id="btn-auth" class="btn btn-primary btn-block" type="submit">Entrar</button>
+    </form>
+
+    <div class="divider"><span>ou</span></div>
+    <button id="btn-google" class="btn btn-google btn-block" type="button">Continuar com Google</button>
+    <p id="auth-error" class="error hidden" role="alert"></p>
+  </div>
+</section>
+
+<!-- ============================ APP ============================ -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/eventos">
+        <img src="icons/icon-192.png" alt="" width="36" height="36">
+        <span>Conexão &amp; Tradição</span>
+      </a>
+      <nav class="topnav">
+        <a href="#/eventos" data-nav="eventos">Carneadas</a>
+        <a href="#/novo" data-nav="novo">Cadastrar evento</a>
+        <a href="#/perfil" data-nav="perfil">Perfil</a>
+      </nav>
+      <button id="btn-logout" class="btn btn-ghost btn-sm" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- ---------------- Lista de eventos ---------------- -->
+    <section id="view-eventos" class="view">
+      <div class="page-head">
+        <h2>Próximas carneadas</h2>
+        <p class="muted">Reserve seus cortes direto com o produtor.</p>
+      </div>
+
+      <form id="form-busca" class="search" role="search">
+        <label class="field">
+          <span>Cidade</span>
+          <input id="busca-cidade" type="search" placeholder="Ex.: Ipumirim">
+        </label>
+        <label class="field">
+          <span>Corte ou produto</span>
+          <input id="busca-produto" type="search" placeholder="Ex.: costela">
+        </label>
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <button id="btn-limpar" class="btn btn-ghost" type="button">Limpar</button>
+      </form>
+
+      <div id="lista-eventos" class="cards" aria-live="polite"></div>
+    </section>
+
+    <!-- ---------------- Detalhe ---------------- -->
+    <section id="view-detalhe" class="view hidden"></section>
+
+    <!-- ---------------- Novo evento ---------------- -->
+    <section id="view-novo" class="view hidden">
+      <div class="page-head">
+        <h2>Cadastrar carneada</h2>
+        <p class="muted">Publique a data, o local e a tabela de cortes.</p>
+      </div>
+
+      <form id="form-evento" class="card form-card" novalidate>
+        <div class="grid-2">
+          <label class="field">
+            <span>Data</span>
+            <input id="ev-data" type="date" required>
+          </label>
+          <label class="field">
+            <span>Animal</span>
+            <select id="ev-animal">
+              <option value="GADO">Gado</option>
+              <option value="PORCO">Porco</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Cidade</span>
+            <input id="ev-cidade" type="text" placeholder="Ipumirim" required>
+          </label>
+          <label class="field">
+            <span>Estado</span>
+            <input id="ev-estado" type="text" maxlength="2" placeholder="SC" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Endereço <small class="muted">(só aparece para quem confirmar presença)</small></span>
+          <input id="ev-endereco" type="text" placeholder="Linha Boa Vista, s/n">
+        </label>
+
+        <fieldset class="cuts">
+          <legend>Cortes e preços</legend>
+          <div id="ev-cortes"></div>
+          <button id="btn-add-corte" class="btn btn-ghost btn-sm" type="button">+ Adicionar corte</button>
+        </fieldset>
+
+        <button class="btn btn-primary btn-block" type="submit">Publicar carneada</button>
+      </form>
+    </section>
+
+    <!-- ---------------- Perfil ---------------- -->
+    <section id="view-perfil" class="view hidden"></section>
+
+  </main>
+
+  <nav class="bottomnav">
+    <a href="#/eventos" data-nav="eventos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Carneadas</span>
+    </a>
+    <a href="#/novo" data-nav="novo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Cadastrar</span>
+    </a>
+    <a href="#/perfil" data-nav="perfil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>Perfil</span>
+    </a>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="offline" class="offline hidden">Sem conexão — mostrando dados salvos no aparelho.</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

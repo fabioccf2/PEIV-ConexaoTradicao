@@ -1,0 +1,245 @@
+/* Conexão & Tradição — PWA responsiva
+   Paleta terrosa herdada do aplicativo Android (marrom café, verde musgo, bege).
+   Abordagem mobile-first: o layout base é o do celular e cresce por media queries. */
+
+:root {
+  --coffee: #4A2E22;
+  --coffee-dark: #331F17;
+  --moss: #6B7A4F;
+  --moss-dark: #4E5A39;
+  --moss-light: #E1EAD7;
+  --beige: #F1E7D6;
+  --beige-light: #FAF6EE;
+  --beige-dark: #E3D5B8;
+  --surface: #FFFFFF;
+  --text: #2B2118;
+  --text-muted: #6B5D4F;
+  --gold: #D9A441;
+  --error: #B3261E;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(43, 33, 24, .07), 0 6px 18px rgba(43, 33, 24, .07);
+  --max: 1100px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--beige-light);
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); }
+
+/* ---------------------------------------------------------- splash */
+.splash {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  background: var(--beige-light); z-index: 50;
+}
+.spinner {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 3px solid var(--beige-dark); border-top-color: var(--coffee);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+/* ---------------------------------------------------------- botões */
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: 10px; border: 1px solid transparent;
+  padding: 12px 18px; min-height: 44px;           /* alvo de toque confortável */
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background-color .15s, border-color .15s, opacity .15s;
+}
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--coffee); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--coffee-dark); }
+.btn-secondary { background: var(--moss); color: #fff; }
+.btn-secondary:hover:not(:disabled) { background: var(--moss-dark); }
+.btn-ghost { background: transparent; color: var(--coffee); border-color: var(--beige-dark); }
+.btn-ghost:hover:not(:disabled) { background: var(--beige); }
+.btn-danger { background: transparent; color: var(--error); border-color: var(--error); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px 12px; min-height: 38px; font-size: .9rem; }
+.btn-google { background: #fff; color: var(--text); border-color: var(--beige-dark); }
+
+/* ---------------------------------------------------------- campos */
+.field { display: block; margin-bottom: 14px; }
+.field > span { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; color: var(--text);
+  padding: 11px 12px; min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--beige-dark); border-radius: 10px;
+}
+.field input:focus, .field select:focus, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid var(--moss); outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------- login */
+.auth { min-height: 100svh; display: grid; place-items: center; padding: 20px; }
+.auth-card {
+  width: 100%; max-width: 420px; background: var(--surface);
+  border: 1px solid var(--beige-dark); border-radius: 18px;
+  padding: 26px 22px; box-shadow: var(--shadow); text-align: center;
+}
+.auth-logo { border-radius: 14px; background: var(--beige); }
+.auth h1 { font-size: 1.5rem; margin: 12px 0 2px; color: var(--coffee); }
+.auth-sub { margin: 0 0 18px; color: var(--text-muted); font-size: .95rem; }
+.auth .field { text-align: left; }
+.tabs { display: flex; gap: 6px; background: var(--beige); padding: 4px; border-radius: 12px; margin-bottom: 18px; }
+.tab {
+  flex: 1; font: inherit; font-weight: 600; cursor: pointer; padding: 10px; min-height: 42px;
+  border: 0; border-radius: 9px; background: transparent; color: var(--text-muted);
+}
+.tab.is-active { background: var(--surface); color: var(--coffee); box-shadow: var(--shadow); }
+.divider { position: relative; margin: 18px 0; color: var(--text-muted); font-size: .85rem; }
+.divider::before {
+  content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--beige-dark);
+}
+.divider span { position: relative; background: var(--surface); padding: 0 10px; }
+.error { color: var(--error); font-size: .9rem; margin: 12px 0 0; }
+
+/* ---------------------------------------------------------- topo */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--coffee); color: #fff;
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-inner {
+  max-width: var(--max); margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; }
+.brand img { border-radius: 8px; background: var(--beige); }
+.brand span { font-size: 1rem; }
+.topnav { display: none; margin-left: auto; gap: 6px; }
+.topnav a {
+  color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 9px; font-weight: 600; font-size: .95rem;
+}
+.topnav a:hover { background: rgba(255,255,255,.12); }
+.topnav a.is-active { background: rgba(255,255,255,.2); }
+.topbar .btn-ghost { color: #fff; border-color: rgba(255,255,255,.4); margin-left: auto; }
+
+/* ---------------------------------------------------------- conteúdo */
+.main {
+  max-width: var(--max); margin: 0 auto;
+  padding: 18px 16px calc(84px + env(safe-area-inset-bottom));
+}
+.page-head h2 { font-size: 1.35rem; margin: 6px 0 2px; color: var(--coffee); }
+.page-head p { margin: 0 0 16px; }
+
+.search {
+  background: var(--surface); border: 1px solid var(--beige-dark); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 18px; display: grid; gap: 10px;
+}
+.search .field { margin: 0; }
+
+/* -------- cards de evento: 1 coluna no celular, 2 no tablet, 3 no desktop */
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--beige-dark);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+}
+.event-card { display: flex; flex-direction: column; gap: 10px; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.event-card.is-scheduled { background: var(--moss-light); border-color: var(--moss); }
+.event-top { display: flex; align-items: center; gap: 12px; }
+.animal {
+  width: 54px; height: 54px; flex: none; border-radius: 12px; background: var(--beige);
+  display: grid; place-items: center; font-size: 1.7rem;
+}
+.event-date { font-weight: 700; color: var(--coffee); font-size: 1.05rem; }
+.event-city { font-size: .92rem; color: var(--text-muted); }
+.event-cuts { font-size: .95rem; }
+.event-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .9rem; color: var(--text-muted); }
+.stars { color: var(--gold); white-space: nowrap; }
+.badge {
+  display: inline-block; font-size: .78rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: var(--moss); color: #fff;
+}
+.badge-done { background: var(--beige-dark); color: var(--text); }
+
+/* -------- tabela de cortes */
+.table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; }
+.table th, .table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--beige-dark); font-size: .95rem; }
+.table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); }
+.table td:last-child, .table th:last-child { text-align: right; white-space: nowrap; }
+.check-row { display: flex; align-items: center; gap: 10px; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--moss); }
+
+.actions { display: grid; gap: 10px; margin-top: 16px; }
+.cuts { border: 1px solid var(--beige-dark); border-radius: var(--radius); padding: 12px; margin: 0 0 16px; }
+.cuts legend { font-weight: 700; font-size: .9rem; padding: 0 6px; }
+.cut-row { display: grid; grid-template-columns: 1fr 120px 44px; gap: 8px; align-items: end; margin-bottom: 8px; }
+.cut-row .field { margin: 0; }
+.grid-2 { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
+.form-card { padding: 18px; }
+
+.empty { text-align: center; color: var(--text-muted); padding: 36px 10px; }
+.list-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--beige-dark);
+}
+.list-item:last-child { border-bottom: 0; }
+
+/* ---------------------------------------------------------- navegação inferior (celular) */
+.bottomnav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  display: flex; background: var(--surface); border-top: 1px solid var(--beige-dark);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottomnav a {
+  flex: 1; display: grid; justify-items: center; gap: 3px;
+  padding: 9px 4px; text-decoration: none; color: var(--text-muted); font-size: .72rem; font-weight: 600;
+  min-height: 56px;
+}
+.bottomnav a.is-active { color: var(--coffee); }
+.bottomnav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------------------------------------------------------- avisos */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 40;
+  background: var(--coffee-dark); color: #fff; padding: 12px 18px; border-radius: 10px;
+  box-shadow: var(--shadow); max-width: min(92vw, 460px); text-align: center;
+}
+.offline {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 45;
+  background: var(--gold); color: var(--coffee-dark); text-align: center;
+  font-size: .88rem; font-weight: 600; padding: 7px 12px;
+}
+
+/* ============================================================
+   Responsividade — tablet
+   ============================================================ */
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .search { grid-template-columns: 1fr 1fr auto auto; align-items: end; }
+  .actions { grid-template-columns: repeat(2, 1fr); }
+  .brand span { font-size: 1.1rem; }
+}
+
+/* ============================================================
+   Responsividade — desktop: menu no topo, sem barra inferior
+   ============================================================ */
+@media (min-width: 900px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .topnav { display: flex; }
+  .topbar .btn-ghost { margin-left: 0; }
+  .bottomnav { display: none; }
+  .main { padding: 26px 20px 60px; }
+  .page-head h2 { font-size: 1.7rem; }
+  .form-card { padding: 24px; }
+}
+
+@media (min-width: 1200px) {
+  :root { --max: 1200px; }
+}
