@@ -1,0 +1,30 @@
+name: Deploy PWA (Firebase Hosting)
+
+# Entrega contínua (CD) da aplicação web/PWA: todo push na branch main
+# que altere a pasta web/ publica a nova versão no Firebase Hosting.
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "web/**"
+      - "firebase.json"
+      - ".firebaserc"
+      - ".github/workflows/deploy-hosting.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Publicar no Firebase Hosting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Publicar
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: conexao-e-tradicao
+          channelId: live
